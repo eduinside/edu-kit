@@ -30,8 +30,9 @@
 id: so4111                 # 파일 이름과 같아야 함. 공유 링크 kit.dgedu.link/so4111 · 조회수 키 — 한 번 정하면 바꾸지 않는다
 title: 1-1. 지도로 본 우리 지역
 grade: 4                   # 1 · 2 · 3 · 4 · 5 · 6  (1·2학년 = 통합)
-sem: 1학기                 # 1학기 · 2학기
-subject: 사회              # 사회 · 과학 · 도덕 · 실과 · 통합(1·2학년 통합교과)
+# grade_to: 6              # (창체만) 대상 학년 끝 — grade~grade_to 학년 홈 화면에 모두 보인다
+sem: 1학기                 # 1학기 · 2학기 · 공통(창체만)
+subject: 사회              # 사회 · 과학 · 도덕 · 실과 · 통합(1·2학년 통합교과) · 창체(창의적 체험활동 — 성취기준 없이 topics 필수)
 unit: 1단원                # 대단원(홈 화면의 대단원 거르기에 쓰인다)
 unit_no: 1
 flow: flow                 # flow(핵심 용어 흐름형) · activity(활동형)
@@ -67,6 +68,8 @@ items:                     # 영상 — 목록 순서 = 단계 안의 화면 순
     start: 30              # (선택) 재생 구간, 초
     end: 95
     embed: false           # (선택) 임베드 차단 영상만 — 뷰어가 "유튜브에서 열기" 카드로 대신 보여 줌
+    # url이 허용 호스트(scripts/field-map.ts FILE_VIDEO_HOSTS, 지금 vod.edunavi.kr)의 https mp4면 파일 영상 — 뷰어가 <video>로 튼다
+    source_page: …         # (선택) 파일 영상의 원래 게시 화면(에듀나비 상세) — 출처 줄 「원래 화면」 링크
     channel: 대구미래교육연구원   # ← npm run videos가 채움(사람이 쓰지 않음). 사이트 영상 설명 아래 "출처"로 보임
     status: 임베드차단     # ← npm run videos가 문제 있을 때만 채움
 
@@ -81,6 +84,7 @@ quiz:                      # 개념 확인 OX — 단원당 5~8개 권장, 화�
   - 사회·과학: 교과 접두사(`so` 사회, `sc` 과학) + 학년 + 학기 + 대단원 + 소단원. 예: 5학년 2학기 사회 3-2 → `so5232`. 과학처럼 소단원이 없으면 `1`.
   - 도덕(`mo`): `mo` + 학년 + 학기 + **교과서 단원 번호(1~8)** + `1`. 예: 5학년 2학기 7단원 → `mo5271`. 국정이라 단원이 전국 같다. 1단원 = 1꾸러미.
   - 실과(`pr`): `pr` + 학년 + **영역(1~5)** + 순번 2자리, 학기 자리 없음. 예: 5학년 영역 4 첫째 → `pr5401`. 검정이라 출판사 단원이 아닌 성취기준 묶음 = 1꾸러미. 묶음 표는 [EXPANSION_PLAN_moral-practical.md](EXPANSION_PLAN_moral-practical.md) §2-2.
+  - 창체(`ca`): `ca` + 주제 묶음 2자리 + 순번 2자리, 학년·학기 자리 없음. 예: `ca0101` AI 윤리. `subject: 창체`, `sem: 공통`, 대상 학년은 `grade`~`grade_to`, 성취기준 없음(`standards: []`) 대신 `topics` 필수 — 수업나래(KB 쌤)는 주제 후보로만 붙인다. 맞는 교과 단원이 없는 영상을 주제별로 모은다([INTAKE_PLAN_edunavi.md](INTAKE_PLAN_edunavi.md) §4).
   - 통합교과(`in`): `in` + 학년 + 학기 + **학기 안 단원 번호(1~4)** + `1`. 예: 1학년 1학기 1단원 「학교」 → `in1111`, 2학년 1학기 3단원 「마을」 → `in2131`. 1·2학년 국정 통합교과(바른 생활·슬기로운 생활·즐거운 생활)라 단원(주제) = 꾸러미 1개, `subject: 통합`, 성취기준은 단원의 바·슬·즐 코드 3개. 단원 표는 [EXPANSION_PLAN_integrated-12.md](EXPANSION_PLAN_integrated-12.md) §2-1.
 - **새 영상 key**: 꾸러미 안에서 쓰지 않은 다음 번호(`v24`, `v25` …). 지운 영상의 key는 다시 쓰지 않는다(옛 공유 링크가 엉뚱한 영상으로 가지 않게).
 - 문장에 `: `·`#`이 들어가거나 `[`·`"`로 시작하면 따옴표로 감싼다. Claude가 쓸 때는 `kitToYaml`(scripts/content.ts) 규칙을 따른다.
@@ -100,6 +104,9 @@ quiz:                      # 개념 확인 OX — 단원당 5~8개 권장, 화�
   - 협업본에 원본 탭과 `수정본` 탭이 함께 있으면 요청에서 지정한 탭만 쓴다.
   - 옮긴 뒤 `npm run check`, `npm run videos`(새 영상), `npm run report`.
 - 옛 시트 시절 병합 절차는 [archive/CONTENT_BATCH_GENERATION.md](archive/CONTENT_BATCH_GENERATION.md).
+
+### 3-2-1. 에듀나비 영상 들여오기
+운영자가 에듀나비 목록 주소를 주면: 크롬 에듀나비 탭에서 `scripts/edunavi/collect.browser.js` → 정리본 `content/_sources/edunavi/<날짜>.yaml`(배치 제안) → 운영자 판정 → `npx tsx scripts/edunavi/apply.ts <정리본>` → `npm run videos -- <꾸러미들>` → check·report. 절차·주의는 [INTAKE_PLAN_edunavi.md](INTAKE_PLAN_edunavi.md).
 
 ### 3-3. 핵심 용어 풀이·OX 퀴즈 쓰기 규칙
 **풀이(`def`)**
@@ -122,6 +129,7 @@ quiz:                      # 개념 확인 OX — 단원당 5~8개 권장, 화�
   - 키: `edu-kit/.env`에 `YT_API_KEY=…` 한 줄(저장소에 안 올라감 — `.gitignore`). 환경 변수가 있으면 그쪽이 먼저다.
   - 키(YouTube Data API v3)가 있으면 시트 시절 「영상 점검」과 같은 기준으로 판정한다: 삭제·비공개 / 비공개 / 연령제한 / 국내차단 / 임베드차단.
   - 키가 없으면 oEmbed로 **임베드차단·삭제·채널만** 본다.
+  - 파일 영상(mp4)은 키와 상관없이 HEAD 요청으로 본다 — 200·video/*면 정상, 404·410이면 삭제·비공개. 채널은 호스트 표(FILE_VIDEO_HOSTS)의 이름.
 - 결과
   - `channel`(모든 영상)과 `status`(문제 있는 영상만)가 YAML에 적힌다.
   - 실행 기록은 `content/_ref/video-check.json`에 남는다.

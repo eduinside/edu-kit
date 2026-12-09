@@ -1,0 +1,144 @@
+# 에듀나비 수집 정리본 — 2026-12-09 1차(자료1 AI 윤리교육 12편 · 자료2 참 좋은 우리 대구 15+24편)
+# 수집: scripts/edunavi/collect.browser.js (크롬 에듀나비 탭에서 실행) · 계획: docs/INTAKE_PLAN_edunavi.md
+# 빌드·check는 이 폴더를 읽지 않는다. 운영자 판정 뒤 content/kits/*.yaml 로 옮긴다.
+#
+# use_default: 흐름형 꾸러미에 넣을 때의 쓰임(영상에 use 가 있으면 그것). 활동형 꾸러미는 쓰임을 비운다
+# 칸: sn=에듀나비 cntntsSn(상세 주소 키) · code=에듀나비 고유코드 · dur=길이 · mp4=vod.edunavi.kr 원본(공개·CORS 허용·구간 요청 가능)
+#     hold=보류 사유(apply가 건너뜀)
+#     summary=주요 내용(원문 설명 요약. AI 윤리는 설명이 비어 있어 제목+장면 표본 기반 초안 → summary_basis: 제목)
+#     to=배치 제안 [꾸러미 id, 단계] · also=함께 실을 꾸러미(같은 영상 여러 꾸러미 허용) · fit=성취기준 근거
+# 채널: 모두 대구미래교육연구원(channels.yaml edu 등급에 이미 있음)
+# 상세 페이지: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=<ch>&cntntsSn=<sn>
+
+sources:
+  - id: ai-ethics
+    label: AI 윤리교육 01~12
+    list: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoList.do?chnnlSn=166
+    ch: 166
+    use_default: 수업 중
+    made: 2026-11-13
+    level: 초등 고학년~중등(배우가 중학생 교복 차림, 회당 10~14분)
+    note: 에듀나비에 영상 설명 없음. 주요 내용은 제목 기반 초안 - 영상 확인 또는 전사 뒤 확정
+  - id: daegu-2024
+    label: (2024) 참 좋은 우리 대구 1~15
+    list: https://www.edunavi.kr/arc/ad/edunavi/arc/cp/selectChnnlPackageInfo.do?chnnlSn=172&packageSn=1627
+    ch: 172
+    use_default: 수업 전   # 탐구 질문형(교과서 차시 질문으로 시작)
+    made: 2024-11-22
+    level: 초등 4학년 사회(설명에 교과서 단원·차시 질문 명시)
+  - id: daegu-2025
+    label: 참 좋은 우리 대구 추가자료 1~24차시
+    list: https://www.edunavi.kr/arc/ad/edunavi/arc/cp/selectChnnlPackageInfo.do?chnnlSn=445&packageSn=1977
+    ch: 445
+    use_default: 수업 중   # 차시 개념 설명형
+    made: 2025-11-25
+    level: 초등 4학년 사회(3단원 24차시, 학습지 첨부 1개씩)
+
+videos:
+  # ── 자료1 AI 윤리교육 ─────────────────────────────────────────────
+  - {src: ai-ethics, sn: 30527, code: E30527, no: 1, dur: "11:41", title: "인공지능의 빛과 그림자", mp4: https://vod.edunavi.kr/vod/edunavi/883687234_1814784190_mp4.mp4,
+     summary: "생활 곳곳에 있는 인공지능의 편리함과 함께 생길 수 있는 문제를 살펴봐요.", summary_basis: 제목, to: [ca0101, 인공지능], also: [[pr6501, 인공지능의 영향]], fit: "[6실05-05]"}
+  - {src: ai-ethics, sn: 30528, code: E30528, no: 2, dur: "13:02", title: "내가 해결한 과제일까 AI가 대신 해 준 숙제일까", mp4: https://vod.edunavi.kr/vod/edunavi/1006170679_1853302130_mp4.mp4,
+     summary: "AI에게 숙제를 맡길 때와 스스로 해결할 때의 차이를 생각해 보고 바른 활용 방법을 알아봐요.", summary_basis: 제목, to: [ca0101, 바른 사용], fit: 창체(교과 성취기준 없음)}
+  - {src: ai-ethics, sn: 30529, code: E30529, no: 3, dur: "12:14", title: "AI가 내 정보를 알고 있다면", mp4: https://vod.edunavi.kr/vod/edunavi/949018748_1865444513_mp4.mp4,
+     summary: "AI 서비스가 모으는 개인 정보와 내 정보를 지키는 방법을 알아봐요.", summary_basis: 제목, to: [ca0101, 개인 정보], also: [[mo4251, 탐구하기]], fit: "[4도03-02]"}
+  - {src: ai-ethics, sn: 30530, code: E30530, no: 4, dur: "11:10", title: "진짜일까, 가짜일까? 딥페이크와 초상권", mp4: https://vod.edunavi.kr/vod/edunavi/865980272_1882494933_mp4.mp4,
+     summary: "딥페이크로 만든 가짜 영상이 어떤 피해를 주는지, 초상권을 지키려면 어떻게 해야 하는지 알아봐요.", summary_basis: 제목, to: [ca0101, 가짜 정보], also: [[mo4251, 탐구하기]], fit: "[4도03-02]"}
+  - {src: ai-ethics, sn: 30531, code: E30531, no: 5, dur: "12:30", title: "완벽한 수행평가의 비밀", mp4: https://vod.edunavi.kr/vod/edunavi/970136989_1885445907_mp4.mp4,
+     summary: "AI로 완성한 수행평가와 직접 실험하며 쓴 기록을 비교하며 결과물보다 과정이 중요한 까닭을 생각해 봐요.", summary_basis: 제목+장면, to: [ca0101, 바른 사용], fit: 창체(교과 성취기준 없음)}
+  - {src: ai-ethics, sn: 30532, code: E30532, no: 6, dur: "11:18", title: "정보의 홍수 속 진짜 찾기! AI 가짜 정보 주의보", mp4: https://vod.edunavi.kr/vod/edunavi/875699337_1846586799_mp4.mp4,
+     summary: "AI가 만든 가짜 정보를 가려내고 믿을 만한 정보인지 확인하는 방법을 알아봐요.", summary_basis: 제목, to: [ca0101, 가짜 정보], also: [[mo4251, 확장하기]], fit: "[4도03-02] · 국어 [6국06-02] 주제 연결"}
+  - {src: ai-ethics, sn: 30533, code: E30533, no: 7, dur: "13:59", title: "'모두 동의'를 누르기 전에 확인해야 할 안전 약속", mp4: https://vod.edunavi.kr/vod/edunavi/987123192_1809006583_mp4.mp4,
+     summary: "앱과 AI 서비스에 가입할 때 약관과 정보 제공 동의를 꼼꼼히 확인해야 하는 까닭을 알아봐요.", summary_basis: 제목, to: [ca0101, 개인 정보], also: [[mo4251, 확장하기]], fit: "[4도03-02]"}
+  - {src: ai-ethics, sn: 30534, code: E30534, no: 8, dur: "13:53", title: "생성형 AI, 바르고 슬기롭게 사용하기", mp4: https://vod.edunavi.kr/vod/edunavi/1048528856_1806863576_mp4.mp4,
+     summary: "생성형 AI를 쓸 때 지켜야 할 약속과 슬기롭게 활용하는 방법을 알아봐요.", summary_basis: 제목, to: [ca0101, 바른 사용], fit: 창체(교과 성취기준 없음), hold: "에듀나비 원본 mp4 404 - 에듀나비 화면에서도 재생 안 됨(2026-12-09). 고쳐지면 hold 지우고 apply 다시"}
+  - {src: ai-ethics, sn: 30535, code: E30535, no: 9, dur: "11:55", title: "AI가 만든 작품, 마음대로 써도 될까", mp4: https://vod.edunavi.kr/vod/edunavi/931511088_1889839081_mp4.mp4,
+     summary: "AI가 만든 그림·글·음악을 쓸 때 저작권과 출처 표시를 어떻게 해야 하는지 알아봐요.", summary_basis: 제목, to: [ca0101, 저작권], also: [[mo4251, 탐구하기]], fit: "[4도03-02]"}
+  - {src: ai-ethics, sn: 30536, code: E30536, no: 10, dur: "11:21", title: "AI에게 모두 맡겨도 괜찮을까", mp4: https://vod.edunavi.kr/vod/edunavi/890345797_1843105676_mp4.mp4,
+     summary: "AI에게 판단을 모두 맡길 때 생길 수 있는 문제와 사람이 스스로 결정해야 하는 일을 생각해 봐요.", summary_basis: 제목, to: [ca0101, 바른 사용], also: [[pr6501, 인공지능의 영향]], fit: "[6실05-05]"}
+  - {src: ai-ethics, sn: 30537, code: E30537, no: 11, dur: "09:46", title: "AI는 왜 틀린 말을 할까", mp4: https://vod.edunavi.kr/vod/edunavi/962547605_1859266407_mp4.mp4,
+     summary: "AI가 그럴듯하게 틀린 답을 내놓는 까닭(학습 데이터의 한계)과 결과를 확인하는 습관을 알아봐요.", summary_basis: 제목, to: [ca0101, 인공지능], also: [[pr6501, 인공지능의 영향]], fit: "[6실05-04]·[6실05-05]"}
+  - {src: ai-ethics, sn: 30538, code: E30538, no: 12, dur: "10:58", title: "알고리즘이 보여 주는 세상, 정말 내 선택일까", mp4: https://vod.edunavi.kr/vod/edunavi/956787561_1833042243_mp4.mp4,
+     summary: "추천 알고리즘이 보여 주는 정보만 보게 될 때 생기는 문제와 스스로 고르는 태도를 생각해 봐요.", summary_basis: 제목, to: [ca0101, 인공지능], also: [[pr6501, 인공지능의 영향]], fit: "[6실05-05] · 국어 [6국06-04] 주제 연결"}
+
+  # ── 자료2 (2024) 참 좋은 우리 대구 1~15 ───────────────────────────
+  - {src: daegu-2024, sn: 25743, code: E25743, no: 1, dur: "05:32", title: "대구의 위치와 특성", mp4: https://vod.edunavi.kr/vod/edunavi/48077918_1806927473_mp4.mp4,
+     summary: "우리나라 지도와 행정구역도에서 대구의 위치를 찾고 방위표로 위치를 나타내요.", to: [so4112, 위치], fit: "[4사05-02]"}
+  - {src: daegu-2024, sn: 25744, code: E25744, no: 2, dur: "07:23", title: "대구의 지형적 특징", mp4: https://vod.edunavi.kr/vod/edunavi/238250384_1823321859_mp4.mp4,
+     summary: "지형도와 디지털 영상 지도로 대구와 군위군의 산·강·평지를 살펴봐요.", to: [so4112, 지형], fit: "[4사05-02]"}
+  - {src: daegu-2024, sn: 25745, code: E25745, no: 3, dur: "06:18", title: "대구의 면적", mp4: https://vod.edunavi.kr/vod/edunavi/139156423_1761072966_mp4.mp4,
+     summary: "2023년 군위군 편입으로 넓어진 대구의 면적을 다른 특·광역시와 비교해요.", to: [so4112, 면적], fit: "[4사05-02]"}
+  - {src: daegu-2024, sn: 25746, code: E25746, no: 4, dur: "05:26", title: "대구의 인구", mp4: https://vod.edunavi.kr/vod/edunavi/101562937_1813287165_mp4.mp4,
+     summary: "주요 도시와 대구의 인구를 비교하고 연령별 인구 구조를 살펴봐요.", to: [so4112, 인구], fit: "[4사05-02]"}
+  - {src: daegu-2024, sn: 25747, code: E25747, no: 5, dur: "05:04", title: "대구의 기온과 강수량", mp4: https://vod.edunavi.kr/vod/edunavi/68420430_1785231543_mp4.mp4,
+     summary: "'대프리카'라고 불릴 만큼 더운 대구의 기온과 강수량을 다른 지역과 비교해요.", to: [so4112, 기온], fit: "[4사05-02]"}
+  - {src: daegu-2024, sn: 25748, code: E25748, no: 6, dur: "06:30", title: "국가유산의 의미", mp4: https://vod.edunavi.kr/vod/edunavi/86419799_1803812004_mp4.mp4,
+     summary: "국가유산의 의미와 종류를 알고 여러 자료를 분류해 봐요.", to: [so4121, 국가유산], fit: "[4사06-01]"}
+  - {src: daegu-2024, sn: 25749, code: E25749, no: 7, dur: "07:44", title: "대구의 국가유산 유형", mp4: https://vod.edunavi.kr/vod/edunavi/318417767_1817710436_mp4.mp4,
+     summary: "대구 국가유산을 다룬 영상과 뉴스를 보고 어떤 유형인지 분류해요.", to: [so4121, 국가유산], fit: "[4사06-01]"}
+  - {src: daegu-2024, sn: 25750, code: E25750, no: 8, dur: "06:11", title: "국가유산의 가치", mp4: https://vod.edunavi.kr/vod/edunavi/182984145_1791283314_mp4.mp4,
+     summary: "도동서원과 고산농악을 예로 대구 국가유산에 담긴 가치를 알아봐요.", to: [so4121, 국가유산], fit: "[4사06-01]"}
+  - {src: daegu-2024, sn: 25751, code: E25751, no: 9, dur: "07:54", title: "옛날 사람들의 생활 모습", mp4: https://vod.edunavi.kr/vod/edunavi/227246497_1781002304_mp4.mp4,
+     summary: "도동서원으로 옛날 사람들의 학교생활을 알아보고 오늘날 학교와 비교해요.", to: [so4121, 국가유산], fit: "[4사06-01]"}
+  - {src: daegu-2024, sn: 25752, code: E25752, no: 10, dur: "04:54", title: "국가유산 소개하기", mp4: https://vod.edunavi.kr/vod/edunavi/86451452_1797239275_mp4.mp4,
+     summary: "대구 국가유산 하나를 골라 옛 생활 모습과 가치를 소개해 봐요.", to: [so4121, 국가유산], fit: "[4사06-01]"}
+  - {src: daegu-2024, sn: 25753, code: E25753, no: 11, dur: "05:15", title: "대구의 자연환경", mp4: https://vod.edunavi.kr/vod/edunavi/59540293_1803344271_mp4.mp4,
+     summary: "상징물·축제·관광 상품으로 대구의 자연환경과 그 특징을 설명해요.", to: [so4222, 자연환경], fit: "[4사09-02]"}
+  - {src: daegu-2024, sn: 25754, code: E25754, no: 12, dur: "08:59", title: "대구의 역사", mp4: https://vod.edunavi.kr/vod/edunavi/195653750_1742924285_mp4.mp4,
+     summary: "중구 골목 투어·왕건 축제·대구읍성 영상관 등 대구의 역사를 알리는 노력을 살펴봐요.", to: [so4222, 역사], fit: "[4사09-02]"}
+  - {src: daegu-2024, sn: 25755, code: E25755, no: 13, dur: "05:35", title: "대구의 문화", mp4: https://vod.edunavi.kr/vod/edunavi/205380340_1769153523_mp4.mp4,
+     summary: "대구에서 열리는 여러 축제로 대구의 문화를 알아봐요.", to: [so4222, 문화], fit: "[4사09-02]"}
+  - {src: daegu-2024, sn: 25756, code: E25756, no: 14, dur: "06:01", title: "대구의 생산물", mp4: https://vod.edunavi.kr/vod/edunavi/162291922_1751660372_mp4.mp4,
+     summary: "대구의 생산물과 그것을 알리려는 노력을 살펴봐요.", to: [so4222, 생산물], fit: "[4사09-02]"}
+  - {src: daegu-2024, sn: 25757, code: E25757, no: 15, dur: "05:09", title: "대구를 알리는 활동", mp4: https://vod.edunavi.kr/vod/edunavi/85378259_1798540980_mp4.mp4,
+     summary: "지역을 알리는 노력이 주는 도움을 알고 대구를 알리는 활동에 직접 참여해 봐요.", to: [so4222, 참여], fit: "[4사09-02]"}
+
+  # ── 자료2 추가자료(2025) 1~24차시 ─────────────────────────────────
+  - {src: daegu-2025, sn: 28542, code: E28542, no: 1, dur: "06:50", title: "지도의 뜻과 종류", mp4: https://vod.edunavi.kr/vod/edunavi/172328243_1820461414_mp4.mp4,
+     summary: "지도가 필요한 까닭과 뜻, 관광 지도·지하철 노선도 같은 여러 지도를 알아봐요.", to: [so4111, 지도], fit: "[4사05-01]"}
+  - {src: daegu-2025, sn: 28545, code: E28545, no: 2, dur: "07:33", title: "방위와 방위표", mp4: https://vod.edunavi.kr/vod/edunavi/143777596_1783182901_mp4.mp4,
+     summary: "방위와 방위표의 뜻을 알고 대구시청을 기준으로 팔공산·비슬산 등의 위치를 말해 봐요.", to: [so4111, 방위], fit: "[4사05-01]"}
+  - {src: daegu-2025, sn: 28546, code: E28546, no: 3, dur: "07:57", title: "기호와 범례", mp4: https://vod.edunavi.kr/vod/edunavi/187726287_1833625527_mp4.mp4,
+     summary: "지도 기호의 뜻과 기호를 모아 놓은 범례 보는 법을 알아봐요.", to: [so4111, 기호], fit: "[4사05-01]"}
+  - {src: daegu-2025, sn: 28550, code: E28550, no: 4, dur: "08:16", title: "축척", mp4: https://vod.edunavi.kr/vod/edunavi/194752959_1822561905_mp4.mp4,
+     summary: "축척의 뜻을 알고 축척으로 실제 거리를 계산해 봐요.", to: [so4111, 축척], fit: "[4사05-01]"}
+  - {src: daegu-2025, sn: 28565, code: E28565, no: 5, dur: "07:37", title: "등고선", mp4: https://vod.edunavi.kr/vod/edunavi/188009800_1812712135_mp4.mp4,
+     summary: "높이가 같은 곳을 이은 등고선과 색으로 높낮이를 나타낸 지도를 읽어 봐요.", to: [so4111, 등고선], fit: "[4사05-01]"}
+  - {src: daegu-2025, sn: 28568, code: E28568, no: 6, dur: "08:27", title: "지도에서 우리 지역 찾기", mp4: https://vod.edunavi.kr/vod/edunavi/199493780_1800884594_mp4.mp4,
+     summary: "모르는 용어를 찾는 방법을 알고 종이 지도·대구지도포털·국토정보플랫폼에서 대구를 찾아봐요.", to: [so4112, 위치], fit: "[4사05-02]"}
+  - {src: daegu-2025, sn: 28569, code: E28569, no: 7, dur: "06:41", title: "대구의 위치적 특징", mp4: https://vod.edunavi.kr/vod/edunavi/162403622_1799469171_mp4.mp4,
+     summary: "8방위로 대구의 위치를 나타내고 주변 시군을 기준으로 대구의 위치를 설명해요.", to: [so4112, 위치], fit: "[4사05-02]"}
+  - {src: daegu-2025, sn: 28570, code: E28570, no: 8, dur: "05:50", title: "대구의 지형", mp4: https://vod.edunavi.kr/vod/edunavi/145239160_1848515965_mp4.mp4,
+     summary: "지형도로 팔공산·비슬산과 낙동강·금호강을 살펴보고 대구가 분지 지형임을 알아봐요.", to: [so4112, 지형], fit: "[4사05-02]"}
+  - {src: daegu-2025, sn: 28574, code: E28574, no: 9, dur: "06:47", title: "대구의 기온과 강수량", mp4: https://vod.edunavi.kr/vod/edunavi/166064496_1822284654_mp4.mp4,
+     summary: "대구의 기온이 높고 강수량이 적은 까닭을 분지 지형과 관련지어 알아봐요.", to: [so4112, 강수량], fit: "[4사05-02]"}
+  - {src: daegu-2025, sn: 28577, code: E28577, no: 10, dur: "06:40", title: "대구의 면적과 인구", mp4: https://vod.edunavi.kr/vod/edunavi/162878894_1840057167_mp4.mp4,
+     summary: "광역시 중 가장 넓은 대구의 면적과 인구 변화(저출산·고령화)를 알아봐요.", to: [so4112, 인구], fit: "[4사05-02]"}
+  - {src: daegu-2025, sn: 28578, code: E28578, no: 11, dur: "10:35", title: "국가유산의 의미와 유형", mp4: https://vod.edunavi.kr/vod/edunavi/255038182_1863309422_mp4.mp4,
+     summary: "국가유산의 뜻과 문화유산·무형유산·자연유산을 대구의 예로 알아봐요.", to: [so4121, 국가유산], fit: "[4사06-01]"}
+  - {src: daegu-2025, sn: 28579, code: E28579, no: 12, dur: "08:37", title: "국가유산의 가치", mp4: https://vod.edunavi.kr/vod/edunavi/216465455_1833615409_mp4.mp4,
+     summary: "경상감영·현풍 석빙고·송림사 사리장엄구·도동측백나무숲으로 국가유산의 네 가지 가치를 알아봐요.", to: [so4121, 국가유산], fit: "[4사06-01]"}
+  - {src: daegu-2025, sn: 28580, code: E28580, no: 13, dur: "08:59", title: "대구의 국가유산 조사하기", mp4: https://vod.edunavi.kr/vod/edunavi/232081343_1801358168_mp4.mp4,
+     summary: "동화사·군위 아미타여래삼존 석굴·달성을 조사하며 대구의 대표 국가유산을 알아봐요.", to: [so4121, 국가유산], fit: "[4사06-01]"}
+  - {src: daegu-2025, sn: 28581, code: E28581, no: 14, dur: "10:35", title: "대구의 박물관, 기념관, 유적지", mp4: https://vod.edunavi.kr/vod/edunavi/273533209_1789510351_mp4.mp4,
+     summary: "국립대구박물관·국채보상운동기념관·불로동 고분군으로 대구의 역사를 알아봐요.", to: [so4122, 박물관], fit: "[4사06-02]"}
+  - {src: daegu-2025, sn: 28582, code: E28582, no: 15, dur: "07:58", title: "대구의 역사 알아보기", mp4: https://vod.edunavi.kr/vod/edunavi/193649775_1799012133_mp4.mp4,
+     summary: "달성·경상감영·국채보상운동으로 오래된 도시, 경상도의 중심, 나라를 구하는 데 앞장선 대구를 알아봐요.", to: [so4122, 지역의 역사], fit: "[4사06-02]"}
+  - {src: daegu-2025, sn: 28583, code: E28583, no: 16, dur: "08:41", title: "대구의 역사 보존 방법", mp4: https://vod.edunavi.kr/vod/edunavi/208932764_1815885553_mp4.mp4,
+     summary: "국가유산 관리·기록·지정 노력과 우리가 실천할 수 있는 역사 보존 방법을 알아봐요.", to: [so4122, 지역의 역사], fit: "[4사06-02]"}
+  - {src: daegu-2025, sn: 28584, code: E28584, no: 17, dur: "08:21", title: "주민 자치의 의미", mp4: https://vod.edunavi.kr/vod/edunavi/207001404_1868362209_mp4.mp4,
+     summary: "주민 자치의 뜻과 논공읍·연암 서당골·수성구 놀이터 같은 대구 사례를 알아봐요.", to: [so4212, 주민자치], fit: "[4사08-02]"}
+  - {src: daegu-2025, sn: 28585, code: E28585, no: 18, dur: "07:17", title: "주민 자치에 참여하는 방법", mp4: https://vod.edunavi.kr/vod/edunavi/182520233_1781224265_mp4.mp4,
+     summary: "주민 회의·공청회·주민 투표와 누리집 의견 내기 등 주민 참여 방법을 알아봐요.", to: [so4212, 주민참여], fit: "[4사08-02]"}
+  - {src: daegu-2025, sn: 28586, code: E28586, no: 19, dur: "09:11", title: "지역 문제의 의미와 종류", mp4: https://vod.edunavi.kr/vod/edunavi/236807811_1800836718_mp4.mp4,
+     summary: "악취·청년 인구 감소·교통 체증·조형물 논란 등 대구의 지역 문제를 알아봐요.", to: [so4221, 지역문제], fit: "[4사09-01]"}
+  - {src: daegu-2025, sn: 28587, code: E28587, no: 20, dur: "06:53", title: "지역 문제의 해결 과정과 방법", mp4: https://vod.edunavi.kr/vod/edunavi/178618699_1804488807_mp4.mp4,
+     summary: "앞산 터널 사례로 지역 문제를 확인하고 의견을 모아 해결하는 과정을 알아봐요.", to: [so4221, 문제해결], fit: "[4사09-01]"}
+  - {src: daegu-2025, sn: 28588, code: E28588, no: 21, dur: "07:28", title: "대구 자연환경의 특성", mp4: https://vod.edunavi.kr/vod/edunavi/193850951_1851895861_mp4.mp4,
+     summary: "대구 심벌·캐릭터 도달쑤·비슬산 참꽃 문화제로 대구 자연환경의 특성을 알아봐요.", to: [so4222, 자연환경], fit: "[4사09-02]"}
+  - {src: daegu-2025, sn: 28589, code: E28589, no: 22, dur: "06:39", title: "대구 역사의 특성", mp4: https://vod.edunavi.kr/vod/edunavi/172529414_1795357862_mp4.mp4,
+     summary: "근대문화골목·약령시와 신숭겸 장군 유적지·왕건 축제로 대구 역사의 특성을 알아봐요.", to: [so4222, 역사], fit: "[4사09-02]"}
+  - {src: daegu-2025, sn: 28590, code: E28590, no: 23, dur: "05:32", title: "대구 문화의 특성", mp4: https://vod.edunavi.kr/vod/edunavi/143931312_1833646739_mp4.mp4,
+     summary: "대구국제오페라축제와 치맥페스티벌로 대구 문화의 특성을 알아봐요.", to: [so4222, 문화], fit: "[4사09-02]"}
+  - {src: daegu-2025, sn: 28591, code: E28591, no: 24, dur: "06:44", title: "대구 생산물의 특성", mp4: https://vod.edunavi.kr/vod/edunavi/217871295_1851975850_mp4.mp4,
+     summary: "섬유(패션이)·안경특화거리·군위 오이·반야월 연근으로 대구 생산물의 특성을 알아봐요.", to: [so4222, 생산물], fit: "[4사09-02]"}

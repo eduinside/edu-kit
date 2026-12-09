@@ -76,6 +76,14 @@ items:
     url: https://www.youtube.com/watch?v=OTDbPaJNgq4
     desc: 지역 사회의 문제 해결 아이디어 공모전 '도전.한국'
     channel: 행정안전부
+  - key: v11
+    stage: 지역문제
+    title: 지역 문제의 의미와 종류
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/236807811_1800836718_mp4.mp4
+    desc: 악취·청년 인구 감소·교통 체증·조형물 논란 등 대구의 지역 문제를 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28586
+    channel: 대구미래교육연구원
   - key: v7
     stage: 문제해결
     title: 우리 주변의 문제를 어떻게 해결할 수 있을까?
@@ -104,6 +112,14 @@ items:
     url: https://www.youtube.com/watch?v=FJCHfXwIzHc
     desc: 우리 사회의 다양한 문제를 해결하기 위해 주민 공동체와 협력하는 지역혁신
     channel: 행정안전부
+  - key: v12
+    stage: 문제해결
+    title: 지역 문제의 해결 과정과 방법
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/178618699_1804488807_mp4.mp4
+    desc: 앞산 터널 사례로 지역 문제를 확인하고 의견을 모아 해결하는 과정을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28587
+    channel: 대구미래교육연구원
 quiz:
   - statement: 주차난, 쓰레기 처리 같은 문제는 우리 지역에서 생기는 지역문제이다.
     answer: O

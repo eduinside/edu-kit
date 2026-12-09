@@ -60,6 +60,30 @@ items:
     url: https://www.youtube.com/watch?v=gkMDWO-F7FM
     desc: 위치의 뜻과 대구광역시의 지리적 위치를 다루는 영상
     channel: 대구미래교육연구원
+  - key: v16
+    stage: 위치
+    title: 대구의 위치와 특성
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/48077918_1806927473_mp4.mp4
+    desc: 우리나라 지도와 행정구역도에서 대구의 위치를 찾고 방위표로 위치를 나타내요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25743
+    channel: 대구미래교육연구원
+  - key: v21
+    stage: 위치
+    title: 지도에서 우리 지역 찾기
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/199493780_1800884594_mp4.mp4
+    desc: 모르는 용어를 찾는 방법을 알고 종이 지도·대구지도포털·국토정보플랫폼에서 대구를 찾아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28568
+    channel: 대구미래교육연구원
+  - key: v22
+    stage: 위치
+    title: 대구의 위치적 특징
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/162403622_1799469171_mp4.mp4
+    desc: 8방위로 대구의 위치를 나타내고 주변 시군을 기준으로 대구의 위치를 설명해요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28569
+    channel: 대구미래교육연구원
   - key: v3
     stage: 면적
     title: 대구의 면적
@@ -74,6 +98,14 @@ items:
     url: https://www.youtube.com/watch?v=R8XgSTrPGzQ
     desc: 군위군이 대구광역시에 편입되면서 특/광역시 중 가장 넓은 면적을 갖게 되었음을 다룬 영상
     channel: 대구MBC뉴스
+  - key: v18
+    stage: 면적
+    title: 대구의 면적
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/139156423_1761072966_mp4.mp4
+    desc: 2023년 군위군 편입으로 넓어진 대구의 면적을 다른 특·광역시와 비교해요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25745
+    channel: 대구미래교육연구원
   - key: v5
     stage: 인구
     title: 대구의 인구
@@ -116,12 +148,44 @@ items:
     url: https://www.youtube.com/watch?v=StThIsZPPLk
     desc: 1966~2020년 대구광역시 내 구,군의 인구 변화를 수로 보여주는 영상
     channel: 데이터다람쥐
+  - key: v19
+    stage: 인구
+    title: 대구의 인구
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/101562937_1813287165_mp4.mp4
+    desc: 주요 도시와 대구의 인구를 비교하고 연령별 인구 구조를 살펴봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25746
+    channel: 대구미래교육연구원
+  - key: v25
+    stage: 인구
+    title: 대구의 면적과 인구
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/162878894_1840057167_mp4.mp4
+    desc: 광역시 중 가장 넓은 대구의 면적과 인구 변화(저출산·고령화)를 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28577
+    channel: 대구미래교육연구원
   - key: v2
     stage: 지형
     title: 대구의 지형적 특징
     use: 수업 중
     url: https://www.youtube.com/watch?v=QOsiaxFwDuM
     desc: 대구광역시 땅의 모양을 다루는 영상
+    channel: 대구미래교육연구원
+  - key: v17
+    stage: 지형
+    title: 대구의 지형적 특징
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/238250384_1823321859_mp4.mp4
+    desc: 지형도와 디지털 영상 지도로 대구와 군위군의 산·강·평지를 살펴봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25744
+    channel: 대구미래교육연구원
+  - key: v23
+    stage: 지형
+    title: 대구의 지형
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/145239160_1848515965_mp4.mp4
+    desc: 지형도로 팔공산·비슬산과 낙동강·금호강을 살펴보고 대구가 분지 지형임을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28570
     channel: 대구미래교육연구원
   - key: v11
     stage: 기온
@@ -151,6 +215,14 @@ items:
     url: https://www.youtube.com/watch?v=FH1kbsJmObk
     desc: 대구가 유난히 더운 이유를 설명하는 영상으로 대구의 기온 특징에 대해 심화적으로 다룬 영상
     channel: 은근한 잡다한 지식
+  - key: v20
+    stage: 기온
+    title: 대구의 기온과 강수량
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/68420430_1785231543_mp4.mp4
+    desc: "'대프리카'라고 불릴 만큼 더운 대구의 기온과 강수량을 다른 지역과 비교해요."
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25747
+    channel: 대구미래교육연구원
   - key: v15
     stage: 강수량
     title: 전국 대부분 지역에 눈 내린다는데 부산엔 왜 안 오는 걸까?
@@ -158,6 +230,14 @@ items:
     url: https://www.youtube.com/watch?v=PpjmkI2cktw
     desc: 부산에 눈이 적게 오는 이유를 다루는 영상으로, 대구에 눈이 적게 오는 이유와도 같아 학생들에게 유익할 것으로 기대됨
     channel: 크랩 KLAB
+  - key: v24
+    stage: 강수량
+    title: 대구의 기온과 강수량
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/166064496_1822284654_mp4.mp4
+    desc: 대구의 기온이 높고 강수량이 적은 까닭을 분지 지형과 관련지어 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28574
+    channel: 대구미래교육연구원
 quiz:
   - statement: 지도를 이용하면 우리 지역의 위치와 여러 가지 정보를 파악할 수 있다.
     answer: O

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams, Navigate, useSearchParams } from "react-router-dom";
 import { Link2, Eye, Heart, Check, Plus } from "lucide-react";
 import ViewerShell from "../components/viewer/ViewerShell.tsx";
-import { getKit } from "../lib/data.ts";
+import { getKit, kitCrumb } from "../lib/data.ts";
 import { groupsOf, loadKit, useLoaded } from "../lib/kit-content.ts";
 import { quizOf } from "../lib/quiz.ts";
 import { loadMessage } from "../components/viewer/LoadMessage.tsx";
@@ -74,7 +74,7 @@ export default function ViewerPage() {
 
   return (
     <ViewerShell
-      crumb={`초등 ${kit.grade}학년 · ${kit.sem} · ${kit.subject}`}
+      crumb={kitCrumb(kit)}
       title={kit.title}
       hl={hl}
       groups={groups}

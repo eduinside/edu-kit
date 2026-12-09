@@ -1,11 +1,11 @@
-import { Search, FlaskConical, HeartHandshake, Hammer, Blocks, Film, Eye, Heart } from "lucide-react";
+import { Search, FlaskConical, HeartHandshake, Hammer, Blocks, Sparkles, Film, Eye, Heart } from "lucide-react";
 import type { Kit } from "../lib/data.ts";
 import { unitPalette, thumbStyle } from "../lib/design.ts";
 import { statsFor } from "../lib/stats.ts";
 import { prefetchKit } from "../lib/kit-content.ts";
 
-// 교과 아이콘: 사회 = 돋보기, 과학 = 플라스크, 도덕 = 마음 나눔, 실과 = 망치, 통합 = 쌓기나무
-const SUBJECT_ICON = { 사회: Search, 과학: FlaskConical, 도덕: HeartHandshake, 실과: Hammer, 통합: Blocks } as const;
+// 교과 아이콘: 사회 = 돋보기, 과학 = 플라스크, 도덕 = 마음 나눔, 실과 = 망치, 통합 = 쌓기나무, 창체 = 반짝임
+const SUBJECT_ICON = { 사회: Search, 과학: FlaskConical, 도덕: HeartHandshake, 실과: Hammer, 통합: Blocks, 창체: Sparkles } as const;
 
 export default function KitCard({ kit, onOpen, stats }: { kit: Kit; onOpen: () => void; stats?: { views: number; likes: number } }) {
   const accent = unitPalette(kit.unit_no)[2]; // 단원별 색

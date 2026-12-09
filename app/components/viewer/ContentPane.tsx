@@ -116,6 +116,7 @@ function ConceptTerms({ concepts, defs, hl }: { concepts: string[]; defs?: { ter
 // 스크롤 영역 좌우로 꽉 차는 검은 밴드. 너무 길어지면 높이 78vh로 캡(좌우 검은 여백).
 export function VideoPlayer({ it }: { it: Item }) {
   const [playing, setPlaying] = useState(false);
+  if (it.video_kind === "file") return <FileVideoPlayer it={it} />;
   // 업로더가 외부 삽입을 막은 영상 — iframe을 띄우면 학생에게 검은 오류 화면이 뜬다.
   // 재생 대신 안내 카드 + 유튜브 새 탭 링크(선생님이 열어 보여주는 용도).
   if (it.video_embed === false) return <VideoBlocked it={it} />;
@@ -140,6 +141,23 @@ export function VideoPlayer({ it }: { it: Item }) {
             </span>
           </button>
         )}
+      </div>
+    </div>
+  );
+}
+
+// 파일 영상(mp4, 에듀나비 등 허용 호스트) — 브라우저 기본 플레이어. 추천 영상·댓글이 없다.
+// 썸네일 파일이 없어 미디어 조각(#t=)으로 첫 장면을 보여 준다(preload=metadata — 누르기 전엔 앞부분만 받음).
+// 구간(start·end)은 #t=시작,끝 으로 넘기고, 끝에서 멈추는 것은 브라우저가 처리한다.
+function FileVideoPlayer({ it }: { it: Item }) {
+  const start = it.start_sec ?? 0;
+  const frag = it.end_sec ? `#t=${start},${it.end_sec}` : `#t=${Math.max(start, 0.5)}`;
+  return (
+    <div style={{ width: "100%", background: "#000", display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "relative", width: "100%", maxWidth: "calc(68vh * 16 / 9)", aspectRatio: "16 / 9" }}>
+        <video key={it.id} src={`${it.video_src}${frag}`} controls playsInline preload="metadata" controlsList="nodownload"
+          onContextMenu={(e) => e.preventDefault()} aria-label={it.video_title || it.title}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", background: "#000" }} />
       </div>
     </div>
   );
@@ -182,10 +200,13 @@ export function VideoMeta({ it, hl }: { it: Item; hl?: string }) {
           <p style={{ margin: 0, fontSize: 14, fontWeight: 500, lineHeight: 1.75, color: "var(--color-slate-600)" }}>{hi(it.video_desc, hl)}</p>
         </div>
       )}
-      {/* 출처 — 영상을 올린 유튜브 채널(npm run videos가 기록). 교사가 자료의 신뢰를 판단하는 단서. */}
+      {/* 출처 — 영상을 올린 곳(npm run videos가 기록). 교사가 자료의 신뢰를 판단하는 단서. 파일 영상은 원래 게시 화면 링크 */}
       {it.channel && (
         <p style={{ margin: "8px 4px 0", fontSize: 12.5, fontWeight: 500, color: "var(--color-slate-500)" }}>
-          출처 · {it.channel} (YouTube)
+          출처 · {it.channel} ({it.video_kind === "file" ? "에듀나비" : "YouTube"})
+          {it.source_page && (
+            <> · <a href={it.source_page} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>원래 화면에서 보기</a></>
+          )}
         </p>
       )}
       {it.caption && <Caption text={it.caption} />}

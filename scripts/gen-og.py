@@ -95,7 +95,11 @@ def card(kit):
         ty += lh
 
     # 하단 메타 칩 + 영상 수
-    chip = f'초등 {kit["grade"]}학년 · {kit["sem"]} · {kit["subject"]}'
+    if kit["subject"] == "창체":  # 창의적 체험활동 — 학기 없이 대상 학년 범위
+        gt = kit.get("grade_to")
+        chip = f'초등 {kit["grade"]}{"~" + str(gt) if gt else ""}학년 · 창의적 체험활동'
+    else:
+        chip = f'초등 {kit["grade"]}학년 · {kit["sem"]} · {kit["subject"]}'
     cw = d.textlength(chip, font=f_meta)
     cx, cy, ch = pad, H - 104, 56
     d.rounded_rectangle([cx, cy, cx + cw + 44, cy + ch], radius=28, fill=lt)

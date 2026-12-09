@@ -2,8 +2,8 @@
 // 사이트 데이터(data/*.json) 형식 — 빌드(scripts/transform.ts) 산출. 정본 입력 형식은 docs/OPERATIONS.md §2(content/kits/*.yaml)
 
 export type Grade = 1 | 2 | 3 | 4 | 5 | 6;
-export type Semester = "1학기" | "2학기";
-export type Subject = "사회" | "과학" | "도덕" | "실과" | "통합";
+export type Semester = "1학기" | "2학기" | "공통"; // 공통 = 창체(학기 구분 없음)
+export type Subject = "사회" | "과학" | "도덕" | "실과" | "통합" | "창체"; // 창체 = 창의적 체험활동
 export type Flow = "activity" | "flow";
 export type ItemType = "intro" | "video" | "image" | "text";
 
@@ -24,6 +24,7 @@ export interface Kit {
   id: string; // shortId, 4자 base31 — 라우트 :kitId와 동일 값
   title: string;
   grade: Grade;
+  grade_to?: Grade; // (창체) 대상 학년 끝 — grade~grade_to 학년 화면에 모두 보인다
   sem: Semester;
   subject: Subject;
   unit: string; // 대단원명
@@ -57,7 +58,10 @@ export interface Item {
 
   // video 전용
   video_url?: string;
-  video_id?: string;
+  video_id?: string; // 유튜브 영상
+  video_kind?: "file"; // 파일 영상(mp4, 허용 호스트) — video_src를 <video>로 튼다
+  video_src?: string;
+  source_page?: string; // 파일 영상의 원래 게시 화면(에듀나비 상세 등)
   video_title?: string;
   video_desc?: string;
   start_sec?: number;

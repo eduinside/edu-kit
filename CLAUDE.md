@@ -19,6 +19,7 @@
 - `docs/FEATURE_PLAN_report.md`·`docs/FEATURE_PLAN_mix.md` — 문제 알리기(D1+메일)·모음(`/m/:id`, dgedu.link) 설계
 - `docs/EXPANSION_PLAN_moral-practical.md` — 도덕(3~6)·실과(5~6) 확장 영상 수집 계획(꾸러미 단위·id·수집 기준·시트 열 이름·일정, 2026-10-17 초안)
 - `docs/EXPANSION_PLAN_integrated-12.md` — 1·2학년 통합교과 16단원(단원 = 꾸러미, `in` 접두사, 영상 1~5분·어린이 눈높이) 확장 수집 계획(2026-10-17)
+- `docs/INTAKE_PLAN_edunavi.md` — 에듀나비 영상(mp4) 들여오기: 크롬 탭 수집기(`scripts/edunavi/collect.browser.js`) → 정리본(`content/_sources/edunavi/`) → KB 쌤 MCP로 성취기준 배치 → 꾸러미·창체 공용 꾸러미(`ca`) → KB 쌤 `kit:pull` (2026-12-09 1차 59편 반영)
 - `docs/DEPLOY.md` — 배포 인프라(Pages 비밀 값: `RESEND_API_KEY`·`REPORT_EMAIL_TO`·`DGEDU_LINK_API_KEY`)
 - `docs/archive/` — 은퇴한 시트 시절 문서
 
