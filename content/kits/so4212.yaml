@@ -84,6 +84,14 @@ items:
     url: https://www.youtube.com/watch?v=b2aEx5tq0XA
     desc: 우리 역사 속 지방 세력은 유향소와 같은 지방자치기관을 근간으로 주민자치가 잘 이루어짐.
     channel: 교양 Voyage
+  - key: v13
+    stage: 주민자치
+    title: 주민 자치의 의미
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/207001404_1868362209_mp4.mp4
+    desc: 주민 자치의 뜻과 논공읍·연암 서당골·수성구 놀이터 같은 대구 사례를 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28584
+    channel: 대구미래교육연구원
   - key: v8
     stage: 주민참여
     title: 주민이 참여하면 무엇이 바뀔까?
@@ -119,6 +127,14 @@ items:
     url: https://www.youtube.com/watch?v=B6ngj9zXasM
     desc: 더 나은 세상을 위해 시도하고 변화를 만들어가는 시민단체 활동가
     channel: 사단법인 시민
+  - key: v14
+    stage: 주민참여
+    title: 주민 자치에 참여하는 방법
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/182520233_1781224265_mp4.mp4
+    desc: 주민 회의·공청회·주민 투표와 누리집 의견 내기 등 주민 참여 방법을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28585
+    channel: 대구미래교육연구원
 quiz:
   - statement: 민주주의에서는 지역의 일을 정할 때 주민들의 뜻을 함께 모아 결정한다.
     answer: O

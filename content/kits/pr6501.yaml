@@ -146,6 +146,38 @@ items:
     url: https://www.youtube.com/watch?v=IdmMEgDAVQQ
     desc: 생성형 AI를 쓸 때 주의할 점을 윤리 점검으로 확인해 보는 영상이에요.
     channel: 방송미디어통신위원회
+  - key: v17
+    stage: 인공지능의 영향
+    title: 인공지능의 빛과 그림자
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/883687234_1814784190_mp4.mp4
+    desc: 생활 곳곳에 있는 인공지능의 편리함과 함께 생길 수 있는 문제를 살펴봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30527
+    channel: 대구미래교육연구원
+  - key: v18
+    stage: 인공지능의 영향
+    title: AI에게 모두 맡겨도 괜찮을까
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/890345797_1843105676_mp4.mp4
+    desc: AI에게 판단을 모두 맡길 때 생길 수 있는 문제와 사람이 스스로 결정해야 하는 일을 생각해 봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30536
+    channel: 대구미래교육연구원
+  - key: v19
+    stage: 인공지능의 영향
+    title: AI는 왜 틀린 말을 할까
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/962547605_1859266407_mp4.mp4
+    desc: AI가 그럴듯하게 틀린 답을 내놓는 까닭(학습 데이터의 한계)과 결과를 확인하는 습관을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30537
+    channel: 대구미래교육연구원
+  - key: v20
+    stage: 인공지능의 영향
+    title: 알고리즘이 보여 주는 세상, 정말 내 선택일까
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/956787561_1833042243_mp4.mp4
+    desc: 추천 알고리즘이 보여 주는 정보만 보게 될 때 생기는 문제와 스스로 고르는 태도를 생각해 봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30538
+    channel: 대구미래교육연구원
 quiz:
   - statement: 데이터에는 숫자뿐 아니라 글자와 소리, 이미지도 있다.
     answer: O

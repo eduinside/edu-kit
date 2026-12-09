@@ -117,6 +117,27 @@ items:
     url: https://www.youtube.com/watch?v=5C1D0S_vdQM
     desc: 대구 경찰 채널에서 사이버 학교폭력을 막는 방법을 알려 줘요.
     channel: 대구POL TV
+  - key: v16
+    stage: 탐구하기
+    title: AI가 내 정보를 알고 있다면
+    url: https://vod.edunavi.kr/vod/edunavi/949018748_1865444513_mp4.mp4
+    desc: AI 서비스가 모으는 개인 정보와 내 정보를 지키는 방법을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30529
+    channel: 대구미래교육연구원
+  - key: v17
+    stage: 탐구하기
+    title: 진짜일까, 가짜일까? 딥페이크와 초상권
+    url: https://vod.edunavi.kr/vod/edunavi/865980272_1882494933_mp4.mp4
+    desc: 딥페이크로 만든 가짜 영상이 어떤 피해를 주는지, 초상권을 지키려면 어떻게 해야 하는지 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30530
+    channel: 대구미래교육연구원
+  - key: v20
+    stage: 탐구하기
+    title: AI가 만든 작품, 마음대로 써도 될까
+    url: https://vod.edunavi.kr/vod/edunavi/931511088_1889839081_mp4.mp4
+    desc: AI가 만든 그림·글·음악을 쓸 때 저작권과 출처 표시를 어떻게 해야 하는지 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30535
+    channel: 대구미래교육연구원
   - key: v13
     stage: 확장하기
     title: 스마트폰 과의존, 초등학생에게 묻다
@@ -138,6 +159,20 @@ items:
     url: https://www.youtube.com/watch?v=ySdb5OlFNtE
     desc: 디지털 폭력을 막기 위해 누르기 전에 한 번 더 생각하자는 캠페인 영상이에요.
     channel: 방송미디어통신위원회
+  - key: v18
+    stage: 확장하기
+    title: 정보의 홍수 속 진짜 찾기! AI 가짜 정보 주의보
+    url: https://vod.edunavi.kr/vod/edunavi/875699337_1846586799_mp4.mp4
+    desc: AI가 만든 가짜 정보를 가려내고 믿을 만한 정보인지 확인하는 방법을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30532
+    channel: 대구미래교육연구원
+  - key: v19
+    stage: 확장하기
+    title: "'모두 동의'를 누르기 전에 확인해야 할 안전 약속"
+    url: https://vod.edunavi.kr/vod/edunavi/987123192_1809006583_mp4.mp4
+    desc: 앱과 AI 서비스에 가입할 때 약관과 정보 제공 동의를 꼼꼼히 확인해야 하는 까닭을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30533
+    channel: 대구미래교육연구원
 quiz:
   - statement: 디지털 공간에서도 화면 너머에 사람이 있으므로 서로 지켜야 할 예절이 있다.
     answer: O

@@ -1,6 +1,6 @@
 // 통합 검색(스코프별 그룹): 단원(제목·핵심용어) / 영상(제목·설명) / 성취기준(단원 성취기준).
 // 검색 색인(public/k/search.<hash>.json, kit-content.ts loadSearchIndex)은 검색 창을 열 때 받는다.
-import { KITS } from "./data.ts";
+import { KITS, kitCrumb } from "./data.ts";
 import type { Kit } from "./data.ts";
 import type { SearchIndex } from "./kit-content.ts";
 
@@ -18,7 +18,7 @@ export interface SearchResults {
 }
 
 const norm = (s: unknown) => String(s ?? "").toLowerCase();
-const crumbOf = (k: Kit) => `초등 ${k.grade}학년 · ${k.sem} · ${k.subject}`;
+const crumbOf = (k: Kit) => kitCrumb(k);
 const cut = (s: string, n = 90) => (s.length > n ? s.slice(0, n) + "…" : s);
 
 export function search(query: string, index: SearchIndex): SearchResults {

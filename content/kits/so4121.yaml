@@ -136,6 +136,70 @@ items:
     url: https://www.youtube.com/watch?v=EkFiczR-vT4
     desc: 날뫼북춤 공연 모습과 함께 간단한 설명을 곁들인 영상
     channel: 국가유산청 Korea Heritage Service
+  - key: v16
+    stage: 국가유산
+    title: 국가유산의 의미
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/86419799_1803812004_mp4.mp4
+    desc: 국가유산의 의미와 종류를 알고 여러 자료를 분류해 봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25748
+    channel: 대구미래교육연구원
+  - key: v17
+    stage: 국가유산
+    title: 대구의 국가유산 유형
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/318417767_1817710436_mp4.mp4
+    desc: 대구 국가유산을 다룬 영상과 뉴스를 보고 어떤 유형인지 분류해요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25749
+    channel: 대구미래교육연구원
+  - key: v18
+    stage: 국가유산
+    title: 국가유산의 가치
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/182984145_1791283314_mp4.mp4
+    desc: 도동서원과 고산농악을 예로 대구 국가유산에 담긴 가치를 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25750
+    channel: 대구미래교육연구원
+  - key: v19
+    stage: 국가유산
+    title: 옛날 사람들의 생활 모습
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/227246497_1781002304_mp4.mp4
+    desc: 도동서원으로 옛날 사람들의 학교생활을 알아보고 오늘날 학교와 비교해요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25751
+    channel: 대구미래교육연구원
+  - key: v20
+    stage: 국가유산
+    title: 국가유산 소개하기
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/86451452_1797239275_mp4.mp4
+    desc: 대구 국가유산 하나를 골라 옛 생활 모습과 가치를 소개해 봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25752
+    channel: 대구미래교육연구원
+  - key: v21
+    stage: 국가유산
+    title: 국가유산의 의미와 유형
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/255038182_1863309422_mp4.mp4
+    desc: 국가유산의 뜻과 문화유산·무형유산·자연유산을 대구의 예로 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28578
+    channel: 대구미래교육연구원
+  - key: v22
+    stage: 국가유산
+    title: 국가유산의 가치
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/216465455_1833615409_mp4.mp4
+    desc: 경상감영·현풍 석빙고·송림사 사리장엄구·도동측백나무숲으로 국가유산의 네 가지 가치를 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28579
+    channel: 대구미래교육연구원
+  - key: v23
+    stage: 국가유산
+    title: 대구의 국가유산 조사하기
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/232081343_1801358168_mp4.mp4
+    desc: 동화사·군위 아미타여래삼존 석굴·달성을 조사하며 대구의 대표 국가유산을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28580
+    channel: 대구미래교육연구원
 quiz:
   - statement: 국가유산은 조상들이 남긴 것 가운데 소중히 지켜 가야 할 것을 말한다.
     answer: O

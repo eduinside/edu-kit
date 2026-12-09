@@ -81,6 +81,22 @@ items:
     url: https://www.youtube.com/watch?v=VylZVQSI_hQ
     desc: 넓은 산지를 자랑하는 무주군의 천연기념물 반딧불이를 볼 수 있는 무주 반딧불 축제
     channel: " YTN"
+  - key: v19
+    stage: 자연환경
+    title: 대구의 자연환경
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/59540293_1803344271_mp4.mp4
+    desc: 상징물·축제·관광 상품으로 대구의 자연환경과 그 특징을 설명해요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25753
+    channel: 대구미래교육연구원
+  - key: v24
+    stage: 자연환경
+    title: 대구 자연환경의 특성
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/193850951_1851895861_mp4.mp4
+    desc: 대구 심벌·캐릭터 도달쑤·비슬산 참꽃 문화제로 대구 자연환경의 특성을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28588
+    channel: 대구미래교육연구원
   - key: v6
     stage: 역사
     title: 지역을 대표하는 오랜 역사 / 화성시 정조대왕 능행차
@@ -88,6 +104,22 @@ items:
     url: https://www.youtube.com/watch?v=gO6O9w5Hc3Q
     desc: 장관 이룬 정조대왕 능행차 공동재현과 능행차 구간에서 진행된 수원 화성 축제
     channel: OBS뉴스
+  - key: v20
+    stage: 역사
+    title: 대구의 역사
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/195653750_1742924285_mp4.mp4
+    desc: 중구 골목 투어·왕건 축제·대구읍성 영상관 등 대구의 역사를 알리는 노력을 살펴봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25754
+    channel: 대구미래교육연구원
+  - key: v25
+    stage: 역사
+    title: 대구 역사의 특성
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/172529414_1795357862_mp4.mp4
+    desc: 근대문화골목·약령시와 신숭겸 장군 유적지·왕건 축제로 대구 역사의 특성을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28589
+    channel: 대구미래교육연구원
   - key: v7
     stage: 문화
     title: 지역을 대표하는 특색 있는 문화 / 춘천 연극제
@@ -116,6 +148,22 @@ items:
     url: https://www.youtube.com/watch?v=bVVOMtGV4YA
     desc: 지역 캐릭터의 인지도를 높이고 경쟁력을 살리기 위한 서울시의 마스코트 재탄생
     channel: 크랩 KLAB
+  - key: v21
+    stage: 문화
+    title: 대구의 문화
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/205380340_1769153523_mp4.mp4
+    desc: 대구에서 열리는 여러 축제로 대구의 문화를 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25755
+    channel: 대구미래교육연구원
+  - key: v26
+    stage: 문화
+    title: 대구 문화의 특성
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/143931312_1833646739_mp4.mp4
+    desc: 대구국제오페라축제와 치맥페스티벌로 대구 문화의 특성을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28590
+    channel: 대구미래교육연구원
   - key: v4
     stage: 생산물
     title: 지역을 대표하는 특별한 생산물 / 이천 도자기
@@ -130,6 +178,22 @@ items:
     url: https://www.youtube.com/watch?v=s2qqfZ4OORQ
     desc: LNG 운반선 시장에서 독보적인 수출 기록을 세운 울산
     channel: 울산MBC뉴스
+  - key: v22
+    stage: 생산물
+    title: 대구의 생산물
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/162291922_1751660372_mp4.mp4
+    desc: 대구의 생산물과 그것을 알리려는 노력을 살펴봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25756
+    channel: 대구미래교육연구원
+  - key: v27
+    stage: 생산물
+    title: 대구 생산물의 특성
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/217871295_1851975850_mp4.mp4
+    desc: 섬유(패션이)·안경특화거리·군위 오이·반야월 연근으로 대구 생산물의 특성을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28591
+    channel: 대구미래교육연구원
   - key: v10
     stage: 홍보
     title: 지역사회는 지역을 알리기 위해 어떤 노력을 할까? / 이천 쌀문화 축제
@@ -150,7 +214,7 @@ items:
     use: 수업 중
     url: https://www.youtube.com/watch?v=yWIeXvFp3k0
     desc: 지역 홍보를 위한 충청북도 60초 영상 공모전 최우수작
-    channel: 충청북도
+    channel: 충청북도청
   - key: v14
     stage: 홍보
     title: 지역사회를 알리는 다양한 방법에는 무엇이 있을까? / 홍보영상
@@ -172,6 +236,14 @@ items:
     url: https://www.youtube.com/watch?v=dNfqYMrhXbk
     desc: 우리가 박물관을 바꿨어요' 책 소개 영상
     channel: 초록개구리 출판사
+  - key: v23
+    stage: 참여
+    title: 대구를 알리는 활동
+    use: 수업 전
+    url: https://vod.edunavi.kr/vod/edunavi/85378259_1798540980_mp4.mp4
+    desc: 지역을 알리는 노력이 주는 도움을 알고 대구를 알리는 활동에 직접 참여해 봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=172&cntntsSn=25757
+    channel: 대구미래교육연구원
 quiz:
   - statement: 산, 강, 바다처럼 자연이 만들어 낸 것을 자연환경이라고 한다.
     answer: O

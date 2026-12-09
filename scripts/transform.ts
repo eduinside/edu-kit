@@ -3,7 +3,7 @@
 // 경고를 모아 돌려준다(build-data.ts는 경고가 하나라도 있으면 실패 — 조용히 건너뛰고 배포하지 않는다).
 
 import { z } from "zod";
-import { normalizeRow, normalizeStage, splitConcepts, toBool, toInt, extractVideoId } from "./field-map.ts";
+import { normalizeRow, normalizeStage, splitConcepts, toBool, toInt, extractVideoId, fileVideo } from "./field-map.ts";
 import { markdownToHtml } from "./markdown.ts";
 import { assertSafeHtml } from "./sanitize.ts";
 import type { Kit, Item, StageMeta, QuizItem } from "./types.ts";
@@ -14,8 +14,9 @@ const KitSchema = z.object({
   id: z.string().regex(/^[A-Za-z0-9]{3,8}$/, "id는 3~8자 영숫자"),
   title: z.string().min(1),
   grade: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6)]),
-  sem: z.enum(["1학기", "2학기"]),
-  subject: z.enum(["사회", "과학", "도덕", "실과", "통합"]),
+  grade_to: z.number().int().min(2).max(6).optional(),
+  sem: z.enum(["1학기", "2학기", "공통"]),
+  subject: z.enum(["사회", "과학", "도덕", "실과", "통합", "창체"]),
   unit: z.string().min(1),
   unit_no: z.number().int().positive(),
   flow: z.enum(["activity", "flow"]),
@@ -40,6 +41,9 @@ const ItemSchema = z.object({
   standard_text: z.string().optional(),
   video_url: z.string().optional(),
   video_id: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
+  video_kind: z.literal("file").optional(), // 파일 영상(mp4) — 뷰어가 <video>로 튼다(없으면 유튜브)
+  video_src: z.string().url().optional(),
+  source_page: z.string().url().optional(),
   video_title: z.string().optional(),
   video_desc: z.string().optional(),
   start_sec: z.number().int().nonnegative().optional(),
@@ -110,7 +114,7 @@ export function transform(sheet: SheetRows): DataOut {
   const used = new Set<string>();
   const kits: Kit[] = [];
   rowsOf(sheet.kits).forEach((r, idx) => {
-    const parsed = { ...r, grade: toInt(r.grade), unit_no: toInt(r.unit_no), sort_order: toInt(r.sort_order), published: toBool(r.published) };
+    const parsed = { ...r, grade: toInt(r.grade), grade_to: toInt(r.grade_to), unit_no: toInt(r.unit_no), sort_order: toInt(r.sort_order), published: toBool(r.published) };
     const res = KitSchema.safeParse(parsed);
     if (!res.success) { warn(`kits[${idx}] (${r.id}) 건너뜀: ${res.error.issues.map((i) => i.path.join(".") + " " + i.message).join("; ")}`); return; }
     const kit = res.data as Kit;
@@ -141,9 +145,11 @@ export function transform(sheet: SheetRows): DataOut {
     }
 
     if (base.type === "video") {
-      const vid = extractVideoId((base.video_url as string) ?? (base.video_id as string));
-      if (!vid) { warn(`items[${idx}] (${key0}): 영상 URL 없음 → 건너뜀`); return null; }
-      base.video_id = vid;
+      const file = fileVideo(base.video_url as string);
+      const vid = file ? undefined : extractVideoId((base.video_url as string) ?? (base.video_id as string));
+      if (!vid && !file) { warn(`items[${idx}] (${key0}): 영상 URL 없음(유튜브·허용 호스트 mp4 아님) → 건너뜀`); return null; }
+      if (file) { base.video_kind = "file"; base.video_src = file.src; delete base.video_id; }
+      else base.video_id = vid;
       if (isFlow && !base.description && base.video_title) base.description = base.video_title;
       // 임베드 차단 영상만 video_embed=false 키를 남긴다(뷰어는 !== false 를 정상으로 본다).
       delete base.video_embed;

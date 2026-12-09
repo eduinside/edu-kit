@@ -75,3 +75,27 @@ export function extractVideoId(urlOrId: string | undefined): string | undefined 
   );
   return m ? m[1] : undefined;
 }
+
+/** 파일 영상(mp4)을 받는 호스트 → 출처(채널) 이름. 여기 없는 호스트의 mp4는 받지 않는다(check 오류).
+ *  vod.edunavi.kr: 에듀나비 원본 — 공개·CORS 허용·구간 요청 가능(docs/INTAKE_PLAN_edunavi.md §1-1) */
+export const FILE_VIDEO_HOSTS: Record<string, string> = {
+  "vod.edunavi.kr": "대구미래교육연구원",
+};
+
+/** 허용 호스트의 https mp4 주소면 { src, host, channel } */
+export function fileVideo(url: string | undefined): { src: string; host: string; channel: string } | undefined {
+  if (!url) return undefined;
+  let u: URL;
+  try { u = new URL(url.trim()); } catch { return undefined; }
+  if (u.protocol !== "https:" || !/\.mp4$/i.test(u.pathname)) return undefined;
+  const channel = FILE_VIDEO_HOSTS[u.hostname];
+  return channel ? { src: u.toString(), host: u.hostname, channel } : undefined;
+}
+
+/** 영상 하나를 가리키는 키(같은 영상 찾기용) — 유튜브는 11자 id, 파일 영상은 "file:" + 주소 */
+export function videoKey(url: string | undefined): string | undefined {
+  const yt = extractVideoId(url);
+  if (yt) return yt;
+  const f = fileVideo(url);
+  return f ? `file:${f.src}` : undefined;
+}

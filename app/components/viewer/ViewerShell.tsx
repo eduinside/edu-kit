@@ -163,7 +163,12 @@ export default function ViewerShell(p: ViewerShellProps) {
                 {/* 출처 — 영상을 올린 유튜브 채널(npm run videos가 기록). 교사가 자료의 신뢰를 판단하는 단서. */}
                 {sel?.item.type === "video" && (
                   <div style={{ marginTop: 4, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 12px", fontSize: 11.5, fontWeight: 600, color: "var(--color-slate-400)" }}>
-                    {sel.item.channel && <span>출처 · {sel.item.channel} (YouTube)</span>}
+                    {sel.item.channel && (
+                      <span>
+                        출처 · {sel.item.channel} ({sel.item.video_kind === "file" ? "에듀나비" : "YouTube"})
+                        {sel.item.source_page && <> · <a href={sel.item.source_page} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>원래 화면</a></>}
+                      </span>
+                    )}
                     {report && (
                       <button type="button" onClick={() => setReportOpen(true)} className="report-link"
                         style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: 0, border: 0, background: "none", cursor: "pointer", font: "inherit", color: "var(--color-slate-400)", textDecoration: "underline", textUnderlineOffset: 2 }}>

@@ -9,6 +9,7 @@ interface KitMeta {
   title: string;
   unit: string;
   grade: number;
+  grade_to?: number; // 창체 대상 학년 끝
   sem: string;
   subject: string;
 }
@@ -72,7 +73,9 @@ export const onRequest = async (context: Ctx): Promise<Response> => {
     const kit = first ? BY_ID.get(first) : undefined;
     if (!kit) return res; // 홈 등은 기본 메타 유지
     title = `${kit.title} · 수업꾸러미`;
-    desc = `초등 ${kit.grade}학년 · ${kit.sem} · ${kit.subject} · ${kit.unit}`;
+    desc = kit.subject === "창체"
+      ? `초등 ${kit.grade}${kit.grade_to ? `~${kit.grade_to}` : ""}학년 · 창의적 체험활동 · ${kit.unit}`
+      : `초등 ${kit.grade}학년 · ${kit.sem} · ${kit.subject} · ${kit.unit}`;
     ogUrl = `${url.origin}/${kit.id}`;
     img = `${url.origin}/og/${kit.id}.png`; // 꾸러미별 브랜드 카드(scripts/gen-og.py 생성)
   }

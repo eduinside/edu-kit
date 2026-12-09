@@ -1,0 +1,152 @@
+id: ca0101
+title: AI 윤리
+grade: 5
+grade_to: 6
+sem: 공통
+subject: 창체
+unit: 디지털·AI 윤리
+unit_no: 1
+flow: flow
+sort_order: 1
+published: true
+intro:
+  core_idea: 인공지능은 생활을 편리하게 해 주지만, 틀린 정보를 내놓거나 개인 정보를 모으고 가짜 영상을 만들 수도 있어요. AI가 만든 결과를 그대로 믿거나 내 일을 모두 맡기는 대신, 확인하고 스스로 판단하며 다른 사람의 권리를 지키는 태도가 필요해요.
+  core_question: 인공지능을 바르고 슬기롭게 쓰려면 무엇을 지켜야 할까?
+  concepts:
+    - term: 인공지능
+      def: 사람처럼 배우고 판단하는 것 같은 일을 하도록 컴퓨터로 만든 기술이에요. 사진을 알아보거나 말을 알아듣는 일에 쓰여요.
+    - term: 알고리즘
+      def: 문제를 해결하기 위해 정해 둔 순서와 규칙이에요. 영상 사이트는 알고리즘으로 내가 좋아할 만한 영상을 골라 보여 줘요.
+    - term: 생성형 AI
+      def: 질문이나 요청을 받으면 글, 그림, 음악 같은 새로운 결과물을 만들어 내는 인공지능이에요.
+    - term: 개인 정보
+      def: 이름, 얼굴 사진, 주소, 전화번호처럼 그 사람이 누구인지 알 수 있게 하는 정보예요.
+    - term: 딥페이크
+      def: 인공지능으로 어떤 사람의 얼굴이나 목소리를 진짜처럼 바꾸어 만든 가짜 영상이나 사진이에요.
+    - term: 가짜 정보
+      def: 사실이 아닌데 사실처럼 꾸며 퍼뜨린 정보예요. 출처와 날짜를 확인하고 다른 자료와 견주어 보면 가려낼 수 있어요.
+    - term: 저작권
+      def: 글, 그림, 음악 같은 작품을 만든 사람이 그 작품에 대해 가지는 권리예요. 남의 작품을 쓸 때는 허락을 받거나 출처를 밝혀요.
+  topics:
+    - 인공지능
+    - 정보 판단
+    - 저작권
+    - 미디어
+    - 정보화
+    - 과학기술
+    - 미래 사회
+  standards: []
+stages:
+  - 인공지능
+  - 바른 사용
+  - 개인 정보
+  - 가짜 정보
+  - 저작권
+items:
+  - key: v1
+    stage: 인공지능
+    title: 인공지능의 빛과 그림자
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/883687234_1814784190_mp4.mp4
+    desc: 생활 곳곳에 있는 인공지능의 편리함과 함께 생길 수 있는 문제를 살펴봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30527
+    channel: 대구미래교육연구원
+  - key: v11
+    stage: 인공지능
+    title: AI는 왜 틀린 말을 할까
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/962547605_1859266407_mp4.mp4
+    desc: AI가 그럴듯하게 틀린 답을 내놓는 까닭(학습 데이터의 한계)과 결과를 확인하는 습관을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30537
+    channel: 대구미래교육연구원
+  - key: v12
+    stage: 인공지능
+    title: "알고리즘이 보여 주는 세상, 정말 내 선택일까"
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/956787561_1833042243_mp4.mp4
+    desc: 추천 알고리즘이 보여 주는 정보만 보게 될 때 생기는 문제와 스스로 고르는 태도를 생각해 봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30538
+    channel: 대구미래교육연구원
+  - key: v2
+    stage: 바른 사용
+    title: 내가 해결한 과제일까 AI가 대신 해 준 숙제일까
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/1006170679_1853302130_mp4.mp4
+    desc: AI에게 숙제를 맡길 때와 스스로 해결할 때의 차이를 생각해 보고 바른 활용 방법을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30528
+    channel: 대구미래교육연구원
+  - key: v5
+    stage: 바른 사용
+    title: 완벽한 수행평가의 비밀
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/970136989_1885445907_mp4.mp4
+    desc: AI로 완성한 수행평가와 직접 실험하며 쓴 기록을 비교하며 결과물보다 과정이 중요한 까닭을 생각해 봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30531
+    channel: 대구미래교육연구원
+  - key: v10
+    stage: 바른 사용
+    title: AI에게 모두 맡겨도 괜찮을까
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/890345797_1843105676_mp4.mp4
+    desc: AI에게 판단을 모두 맡길 때 생길 수 있는 문제와 사람이 스스로 결정해야 하는 일을 생각해 봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30536
+    channel: 대구미래교육연구원
+  - key: v3
+    stage: 개인 정보
+    title: AI가 내 정보를 알고 있다면
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/949018748_1865444513_mp4.mp4
+    desc: AI 서비스가 모으는 개인 정보와 내 정보를 지키는 방법을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30529
+    channel: 대구미래교육연구원
+  - key: v7
+    stage: 개인 정보
+    title: "'모두 동의'를 누르기 전에 확인해야 할 안전 약속"
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/987123192_1809006583_mp4.mp4
+    desc: 앱과 AI 서비스에 가입할 때 약관과 정보 제공 동의를 꼼꼼히 확인해야 하는 까닭을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30533
+    channel: 대구미래교육연구원
+  - key: v4
+    stage: 가짜 정보
+    title: "진짜일까, 가짜일까? 딥페이크와 초상권"
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/865980272_1882494933_mp4.mp4
+    desc: "딥페이크로 만든 가짜 영상이 어떤 피해를 주는지, 초상권을 지키려면 어떻게 해야 하는지 알아봐요."
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30530
+    channel: 대구미래교육연구원
+  - key: v6
+    stage: 가짜 정보
+    title: 정보의 홍수 속 진짜 찾기! AI 가짜 정보 주의보
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/875699337_1846586799_mp4.mp4
+    desc: AI가 만든 가짜 정보를 가려내고 믿을 만한 정보인지 확인하는 방법을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30532
+    channel: 대구미래교육연구원
+  - key: v9
+    stage: 저작권
+    title: "AI가 만든 작품, 마음대로 써도 될까"
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/931511088_1889839081_mp4.mp4
+    desc: AI가 만든 그림·글·음악을 쓸 때 저작권과 출처 표시를 어떻게 해야 하는지 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=166&cntntsSn=30535
+    channel: 대구미래교육연구원
+quiz:
+  - statement: 인공지능이 알려 준 내용은 다른 자료로 다시 확인해 보는 것이 좋다.
+    answer: O
+    explain: 인공지능도 그럴듯하게 틀린 말을 할 수 있어서 출처를 확인하고 다른 자료와 견주어 봐야 해요.
+  - statement: 인공지능에게 숙제를 모두 맡기면 내 실력이 저절로 늘어난다.
+    answer: X
+    explain: 스스로 생각하고 해결하는 과정에서 실력이 늘어요. 인공지능은 생각을 돕는 도구로 써요.
+  - statement: 딥페이크로 친구 얼굴을 넣은 영상을 장난으로 만들어 퍼뜨려도 괜찮다.
+    answer: X
+    explain: 다른 사람의 얼굴로 가짜 영상을 만들어 퍼뜨리면 초상권을 침해하고 큰 상처를 줄 수 있어요.
+  - statement: 앱에 가입할 때 '모두 동의'를 누르기 전에 어떤 정보를 주는지 확인해야 한다.
+    answer: O
+    explain: 동의 내용에는 내 개인 정보를 어디에 쓰는지가 들어 있어서 꼼꼼히 읽고 필요한 것만 동의해요.
+  - statement: 인공지능이 만든 그림은 출처를 밝히지 않고 아무 데나 써도 된다.
+    answer: X
+    explain: 서비스마다 쓸 수 있는 범위가 정해져 있고, 인공지능으로 만들었다는 사실과 출처를 밝히는 것이 좋아요.
+  - statement: 추천 알고리즘이 보여 주는 영상만 보면 생각이 한쪽으로 치우칠 수 있다.
+    answer: O
+    explain: 알고리즘은 내가 본 것과 비슷한 것만 계속 보여 줄 수 있어서, 여러 관점의 자료를 스스로 찾아보는 것이 좋아요.

@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { execSync } from "node:child_process";
 import YAML from "yaml";
 import { ROOT, stageName, type KitDoc } from "./content.ts";
+import { fileVideo } from "./field-map.ts";
 
 export const GRADES = ["public", "edu", "press", "personal"] as const;
 export type Grade = (typeof GRADES)[number];
@@ -44,7 +45,7 @@ export function buildCatalog(docs: KitDoc[], grades: Map<string, Grade>) {
   const body = {
     grades: GRADE_LABEL,
     kits: kits.map((d) => ({
-      id: d.id, title: d.title, grade: d.grade, sem: d.sem, subject: d.subject, unit: d.unit, flow: d.flow,
+      id: d.id, title: d.title, grade: d.grade, ...(d.grade_to ? { gradeTo: d.grade_to } : {}), sem: d.sem, subject: d.subject, unit: d.unit, flow: d.flow,
       standards: d.intro.standards.map((s) => ({ code: dash(s.code), text: s.text })),
       coreQuestion: d.intro.core_question,
       concepts: d.intro.concepts.map((c) => c.term),
@@ -56,6 +57,7 @@ export function buildCatalog(docs: KitDoc[], grades: Map<string, Grade>) {
       .map((it) => ({
         ref: `${d.id}.${it.key}`, kit: d.id, key: it.key, title: it.title, stage: it.stage,
         use: it.use ?? null, desc: it.desc ?? null, channel: it.channel ?? null,
+        ...(fileVideo(it.url) ? { kind: "file" } : {}), // 파일 영상(mp4) — 나래는 ref로 kit 화면을 연다(주소 형식 무관)
         grade: (it.channel && grades.get(it.channel)) || "personal",
         ...(it.start != null ? { start: it.start } : {}), ...(it.end != null ? { end: it.end } : {}),
       }))),

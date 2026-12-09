@@ -1,6 +1,6 @@
 import { Heart, ChevronRight } from "lucide-react";
 import Modal from "./Modal.tsx";
-import { getKit, type Kit } from "../lib/data.ts";
+import { getKit, kitCrumb, type Kit } from "../lib/data.ts";
 
 // 이 브라우저가 좋아요한 단원 목록 모달. 항목 클릭 → 해당 단원으로 이동.
 export default function LikedKitsModal({
@@ -28,7 +28,7 @@ export default function LikedKitsModal({
               <button key={k.id} type="button" className="liked-row" onClick={() => onSelect(k.id)}
                 style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", textAlign: "left", padding: "12px 14px", border: "1px solid var(--color-slate-100)", borderRadius: 12, background: "#fff", cursor: "pointer" }}>
                 <div style={{ minWidth: 0, flex: 1 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: "var(--color-slate-400)" }}>초등 {k.grade}학년 · {k.sem} · {k.subject} · {k.unit}</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "var(--color-slate-400)" }}>{kitCrumb(k)} · {k.unit}</div>
                   <div style={{ fontSize: 14.5, fontWeight: 800, color: "var(--color-ink)", marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{k.title}</div>
                 </div>
                 <ChevronRight size={18} style={{ color: "var(--color-slate-300)", flexShrink: 0 }} />

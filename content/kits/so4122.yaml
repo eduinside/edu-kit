@@ -56,6 +56,14 @@ items:
     start: 0
     end: 229
     channel: 대구MBC Program
+  - key: v30
+    stage: 박물관
+    title: 대구의 박물관, 기념관, 유적지
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/273533209_1789510351_mp4.mp4
+    desc: 국립대구박물관·국채보상운동기념관·불로동 고분군으로 대구의 역사를 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28581
+    channel: 대구미래교육연구원
   - key: v3
     stage: 유적지
     title: 대구 달서구, 2만 년 삶터 선사유적
@@ -237,6 +245,22 @@ items:
     use: 수업 중
     url: https://www.youtube.com/watch?v=aogjtnyTJeI
     desc: 민주의 뜻과 2.28 민주운동의 간략한 소개를 다룬 영상
+    channel: 대구미래교육연구원
+  - key: v31
+    stage: 지역의 역사
+    title: 대구의 역사 알아보기
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/193649775_1799012133_mp4.mp4
+    desc: 달성·경상감영·국채보상운동으로 오래된 도시, 경상도의 중심, 나라를 구하는 데 앞장선 대구를 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28582
+    channel: 대구미래교육연구원
+  - key: v32
+    stage: 지역의 역사
+    title: 대구의 역사 보존 방법
+    use: 수업 중
+    url: https://vod.edunavi.kr/vod/edunavi/208932764_1815885553_mp4.mp4
+    desc: 국가유산 관리·기록·지정 노력과 우리가 실천할 수 있는 역사 보존 방법을 알아봐요.
+    source_page: https://www.edunavi.kr/arc/ad/edunavi/arc/cc/selectChnnlCntntsVidoInfo.do?chnnlSn=445&cntntsSn=28583
     channel: 대구미래교육연구원
 quiz:
   - statement: 박물관에 가면 옛날 사람들이 쓰던 물건과 유물을 볼 수 있다.

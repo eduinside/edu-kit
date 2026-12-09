@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 import YAML from "yaml";
 import { ROOT, loadKitDocs, toSheetRows, stageName, type KitDoc } from "./content.ts";
 import { transform } from "./transform.ts";
-import { extractVideoId } from "./field-map.ts";
+import { videoKey, fileVideo } from "./field-map.ts";
 import { loadChannelGrades } from "./catalog.ts";
 
 type Level = "error" | "warn";
@@ -69,6 +69,8 @@ for (const d of docs) {
     }
   }
 
+  if (d.subject === "창체" && d.grade < 3) warn(K, `창체 꾸러미 시작 학년 ${d.grade} — 홈 화면은 3~6학년에만 창체 교과를 보인다`);
+
   // 핵심 개념
   const terms = d.intro.concepts.map((c) => c.term);
   const missingDef = d.intro.concepts.filter((c) => !c.def).length;
@@ -106,8 +108,9 @@ for (const d of docs) {
     keys.add(it.key);
     if (!stageNames.includes(it.stage)) err(K, `${it.key}: 단계 "${it.stage}"가 stages에 없음`);
     if (/\s|[\u0000-\u001f]/.test(it.url)) err(K, `${it.key}: 주소에 공백·제어 문자`);
-    const vid = extractVideoId(it.url);
-    if (!vid) { err(K, `${it.key}: 유튜브 주소에서 영상 ID를 못 뽑음`); continue; }
+    const vid = videoKey(it.url);
+    if (!vid) { err(K, `${it.key}: 유튜브 주소도, 허용 호스트(field-map FILE_VIDEO_HOSTS)의 https mp4도 아님`); continue; }
+    if (it.source_page && !fileVideo(it.url)) warn(K, `${it.key}: source_page는 파일 영상(mp4)에만 씀`);
     if (seenVid.has(vid)) warn(K, `같은 영상 두 번: ${seenVid.get(vid)} · ${it.key}`);
     seenVid.set(vid, it.key);
     (videoKits.get(vid) ?? videoKits.set(vid, new Set()).get(vid)!).add(K);

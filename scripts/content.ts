@@ -38,6 +38,7 @@ export const VideoItemSchema = z.object({
   start: z.number().int().nonnegative().optional(),
   end: z.number().int().nonnegative().optional(),
   embed: z.literal(false).optional(), // 임베드 차단 영상만 false
+  source_page: z.string().url().optional(), // (선택) 파일 영상(mp4)의 원래 게시 화면(예: 에듀나비 상세) — 뷰어 출처 링크
   // ↓ 사람이 쓰지 않는 칸 — npm run videos가 채운다(상태는 문제 있을 때만 남는다)
   channel: z.string().min(1).optional(),
   status: z.enum(["삭제·비공개", "비공개", "연령제한", "국내차단", "임베드차단", "URL오류"]).optional(),
@@ -53,8 +54,9 @@ export const KitDocSchema = z.object({
   id: z.string().regex(/^[A-Za-z0-9]{3,8}$/, "id는 3~8자 영숫자"),
   title: z.string().min(1),
   grade: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6)]),
-  sem: z.enum(["1학기", "2학기"]),
-  subject: z.enum(["사회", "과학", "도덕", "실과", "통합"]),
+  grade_to: z.number().int().min(2).max(6).optional(), // (창체) 대상 학년 끝 — grade~grade_to 학년 화면에 모두 보인다
+  sem: z.enum(["1학기", "2학기", "공통"]), // 공통 = 학기 구분 없음(창체)
+  subject: z.enum(["사회", "과학", "도덕", "실과", "통합", "창체"]), // 창체 = 창의적 체험활동(교과 성취기준 없음, 주제 태그로 묶음)
   unit: z.string().min(1),
   unit_no: z.number().int().positive(),
   flow: z.enum(["activity", "flow"]),
@@ -67,12 +69,19 @@ export const KitDocSchema = z.object({
     // 주제 태그(선택) 3~10개 — content/_ref/topics.yaml의 어휘만(check가 목록 밖을 오류로). 수업나래가 3단계 활동 주제로
     // 다른 교과·단원 수업에도 이 꾸러미 영상을 붙일 때 맞춘다(dge-narae docs/plans/KIT-TOPIC-MATCH-PLAN.md)
     topics: z.array(z.string().min(1)).min(3).max(10).optional(),
-    standards: z.array(StandardSchema).min(1),
+    standards: z.array(StandardSchema).default([]), // 교과 꾸러미는 1개 이상(아래 검사), 창체는 비움
   }).strict(),
   stages: z.array(StageSchema), // 영상을 비워 둔 꾸러미는 빈 목록
   items: z.array(VideoItemSchema),
   quiz: z.array(QuizSchema).default([]),
-}).strict();
+}).strict().superRefine((d, ctx) => {
+  const ca = d.subject === "창체";
+  if (!ca && !d.intro.standards.length) ctx.addIssue({ code: "custom", path: ["intro", "standards"], message: "교과 꾸러미는 성취기준이 1개 이상" });
+  if (ca && !d.intro.topics?.length) ctx.addIssue({ code: "custom", path: ["intro", "topics"], message: "창체 꾸러미는 주제 태그(topics)가 필요(수업나래가 이것으로 붙인다)" });
+  if (ca && d.sem !== "공통") ctx.addIssue({ code: "custom", path: ["sem"], message: "창체 꾸러미는 sem: 공통" });
+  if (!ca && d.sem === "공통") ctx.addIssue({ code: "custom", path: ["sem"], message: "sem: 공통은 창체 꾸러미만" });
+  if (d.grade_to !== undefined && (!ca || d.grade_to <= d.grade)) ctx.addIssue({ code: "custom", path: ["grade_to"], message: "grade_to는 창체 꾸러미에서 grade보다 큰 학년만" });
+});
 
 export type KitDoc = z.infer<typeof KitDocSchema>;
 export type VideoItem = z.infer<typeof VideoItemSchema>;
@@ -119,7 +128,7 @@ export function toSheetRows(docs: KitDoc[]): { kits: Row[]; items: Row[]; stage_
   const kits: Row[] = [], items: Row[] = [], stage_meta: Row[] = [], quiz: Row[] = [];
   for (const d of docs) {
     kits.push({
-      id: d.id, title: d.title, grade: d.grade, sem: d.sem, subject: d.subject,
+      id: d.id, title: d.title, grade: d.grade, grade_to: d.grade_to, sem: d.sem, subject: d.subject,
       unit: d.unit, unit_no: d.unit_no, flow: d.flow, sort_order: d.sort_order, published: d.published,
     });
 
@@ -143,6 +152,7 @@ export function toSheetRows(docs: KitDoc[]): { kits: Row[]; items: Row[]; stage_
         video_url: it.url, video_title: it.video_title ?? it.title, video_desc: it.desc,
         start_sec: it.start, end_sec: it.end,
         video_embed: it.embed === false ? false : undefined,
+        source_page: it.source_page,
         channel: it.channel, // 출처 표시(사이트 영상 설명 아래)
       });
     });

@@ -8,16 +8,22 @@ import UsageGuide from "../components/UsageGuide.tsx";
 import SearchModal from "../components/SearchModal.tsx";
 import ResourceLinks from "../components/ResourceLinks.tsx";
 import LikedKitsModal from "../components/LikedKitsModal.tsx";
-import { KITS } from "../lib/data.ts";
+import { KITS, coversGrade } from "../lib/data.ts";
 import type { Grade, Semester, Subject } from "../lib/data.ts";
 
 const GRADE_OPTIONS = [1, 2, 3, 4, 5, 6].map((g) => ({ key: String(g), label: `${g}학년` }));
 const SEM_OPTIONS = [{ key: "1학기", label: "1학기" }, { key: "2학기", label: "2학기" }];
-const SUBJECTS: Subject[] = ["사회", "과학", "도덕", "실과", "통합"]; // 홈 화면 순서(첫 진입·폴백 우선순위도 이 순서)
+const SUBJECTS: Subject[] = ["사회", "과학", "도덕", "실과", "통합", "창체"]; // 홈 화면 순서(첫 진입·폴백 우선순위도 이 순서)
 // 학년을 고르면 그 학년에 있는 교과만 보인다: 1·2학년 = 통합 / 3·4학년 = 사회·과학·도덕 / 5·6학년 = 사회·과학·도덕·실과
+// + 창체(창의적 체험활동): 그 학년이 대상(grade~grade_to)인 공개 창체 꾸러미가 있을 때만(3~6학년). 학기 구분 없음.
 const isLowerGrade = (g: number) => g <= 2;
-const subjectsFor = (g: number): Subject[] =>
-  g <= 2 ? ["통합"] : g <= 4 ? ["사회", "과학", "도덕"] : ["사회", "과학", "도덕", "실과"];
+const CA_KITS = KITS.filter((k) => k.published && k.subject === "창체");
+const subjectsFor = (g: number): Subject[] => [
+  ...(g <= 2 ? ["통합"] : g <= 4 ? ["사회", "과학", "도덕"] : ["사회", "과학", "도덕", "실과"]) as Subject[],
+  ...(g >= 3 && CA_KITS.some((k) => coversGrade(k, g)) ? (["창체"] as Subject[]) : []),
+];
+// 폴백·추천·무작위 첫 화면은 학기가 있는 교과 꾸러미만 본다(창체는 학기 "공통")
+const TERM_KITS = KITS.filter((k) => k.subject !== "창체");
 const optionsFor = (g: number) => subjectsFor(g).map((s) => ({ key: s, label: s }));
 
 const labelStyle = { fontSize: 11, fontWeight: 800, color: "var(--color-slate-400)", letterSpacing: ".04em" } as const;
@@ -31,7 +37,7 @@ const DEFAULT_SCOPE: Scope = (() => {
   // 1·2학년 통합은 3~6학년 뒤로(폴백 기본값이 저학년이 되지 않게)
   const rank = (k: { grade: number; sem: Semester; subject: Subject }) =>
     (isLowerGrade(k.grade) ? k.grade + 10 : k.grade) * 100 + (k.sem === "1학기" ? 0 : 10) + SUBJECTS.indexOf(k.subject);
-  const pub = [...KITS.filter((k) => k.published)].sort((a, b) => rank(a) - rank(b));
+  const pub = [...TERM_KITS.filter((k) => k.published)].sort((a, b) => rank(a) - rank(b));
   const f = pub[0];
   return f ? { grade: f.grade, sem: f.sem, subject: f.subject } : { grade: 5, sem: "2학기", subject: "사회" };
 })();
@@ -63,7 +69,7 @@ function loadPref(): Scope | null {
 function randomDefaultByMonth(): Scope {
   const sem = semByMonth();
   for (const subject of SUBJECTS) {
-    const grades = [...new Set(KITS.filter((k) => k.published && k.sem === sem && k.subject === subject).map((k) => k.grade))];
+    const grades = [...new Set(TERM_KITS.filter((k) => k.published && k.sem === sem && k.subject === subject).map((k) => k.grade))];
     if (grades.length) return { grade: grades[Math.floor(Math.random() * grades.length)]!, sem, subject };
   }
   return DEFAULT_SCOPE;
@@ -94,7 +100,7 @@ const HERO_COPY: { title: string; subtitle: string }[] = [
 // 빈 상태일 때: 실제 자료가 있는(공개된) 조건 중 현재 선택과 가장 비슷한 것을 추천.
 function recommendScope(grade: Grade, sem: Semester, subject: Subject) {
   const map = new Map<string, { grade: Grade; sem: Semester; subject: Subject; count: number }>();
-  for (const k of KITS) {
+  for (const k of TERM_KITS) {
     if (!k.published) continue;
     const key = `${k.grade}|${k.sem}|${k.subject}`;
     const e = map.get(key) ?? { grade: k.grade, sem: k.sem, subject: k.subject, count: 0 };
@@ -158,7 +164,8 @@ export default function HomePage() {
     });
   }
 
-  const inScope = [...KITS.filter((k) => k.grade === grade && k.sem === sem && k.subject === subject)]
+  const isCA = subject === "창체";
+  const inScope = [...KITS.filter((k) => k.subject === subject && (isCA ? coversGrade(k, grade) : k.grade === grade && k.sem === sem))]
     .sort((a, b) => a.unit_no - b.unit_no || a.sort_order - b.sort_order);
   const daes = [...new Set(inScope.map((k) => k.unit))];
   const units = ["전체", ...daes];
@@ -244,7 +251,7 @@ export default function HomePage() {
         {/* 결과 헤더 */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: "var(--color-slate-500)" }}>{shown.length > 0 ? `수업꾸러미 ${shown.length}개` : "준비 중"}</div>
-          <div style={{ fontSize: 12, fontWeight: 600, color: "var(--color-slate-400)" }}>초등 {grade}학년 · {sem} · {subject}</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: "var(--color-slate-400)" }}>{isCA ? `초등 ${grade}학년 · 창의적 체험활동` : `초등 ${grade}학년 · ${sem} · ${subject}`}</div>
         </div>
 
         {/* 그리드 / 빈 상태 */}
